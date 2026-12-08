@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b36">
+<title>NEXORA — Learn & Health</title>
+<style>
+:root{--navy:#101b36;--blue:#4169e1;--cyan:#28c6c8;--ink:#17233e;--muted:#64718a;--paper:#f4f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(130deg,#101b36,#243e76);color:white;padding:24px 18px 30px;border-radius:0 0 28px 28px}
+nav{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:850;letter-spacing:1.5px}.brand span{color:#54e0dc}
+button{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}
+.lang{background:#ffffff20;color:white;border:1px solid #ffffff55}
+.hero{max-width:1050px;margin:36px auto 0}.eyebrow{color:#74e5e1;font-weight:700;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:10px 0}.hero p{color:#d9e3f7;max-width:590px;line-height:1.6}
+main{max-width:1050px;margin:25px auto;padding:0 16px 45px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:white;border-radius:20px;padding:20px;box-shadow:0 8px 26px #14254b0c;border:1px solid #e8edf6}
+.card h2{margin:7px 0 8px;font-size:21px}.card p{color:var(--muted);line-height:1.55}
+.symbol{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#e9f4ff;font-size:23px}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf0ff;color:#2748a3}
+section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:24px}.lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.lesson small{color:var(--muted)}.hidden{display:none}
+.quiz button{margin:6px 5px 0 0;background:#edf2fb;color:#20345c}.notice{background:#fff8e7;border:1px solid #f2dfa9;border-radius:14px;padding:14px;color:#6d551b;line-height:1.5}
+footer{text-align:center;color:#73809a;padding:20px;font-size:13px}
+#result{font-weight:700;margin-top:10px}
+@media(max-width:520px){.hero{margin-top:28px}.lesson{align-items:flex-start;flex-direction:column}.lesson button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">NEX<span>ORA</span></div><button class="lang" id="langBtn">اردو</button></nav>
+<div class="hero"><div class="eyebrow" id="eyebrow">LEARN • GROW • LIVE BETTER</div><h1 id="headline">Knowledge for everyone.<br>Better health for all.</h1><p id="intro">A simple learning and health-literacy platform designed to make useful knowledge easier to access.</p></div>
+</header>
+<main>
+<div class="grid">
+<div class="card"><div class="symbol">📚</div><h2 id="learnTitle">NEXORA Learn</h2><p id="learnDesc">Explore short lessons and practice with quick quizzes.</p><button class="primary" onclick="show('learn')" id="learnBtn">Explore lessons</button></div>
+<div class="card"><div class="symbol">🩺</div><h2 id="healthTitle">NEXORA Health</h2><p id="healthDesc">Understand common health terms and prepare better questions for a healthcare professional.</p><button class="primary" onclick="show('health')" id="healthBtn">Explore health</button></div>
+<div class="card"><div class="symbol">🌍</div><h2 id="aboutTitle">Our mission</h2><p id="aboutDesc">Make education and reliable health information easier to understand for everyone.</p><button class="secondary" onclick="show('about')" id="aboutBtn">Learn about us</button></div>
+</div>
+<section id="learn" class="hidden">
+<div class="section-head"><h2 id="lessonsHeading">Learning corner</h2><span>📖</span></div>
+<div class="card lesson"><div><b id="lessonOne">The human heart</b><br><small id="lessonOneSub">Basic biology • 2 minute read</small></div><button class="secondary" onclick="lesson('heart')">Open</button></div>
+<div class="card lesson"><div><b id="lessonTwo">Water cycle</b><br><small id="lessonTwoSub">Science • 2 minute read</small></div><button class="secondary" onclick="lesson('water')">Open</button></div>
+<div class="card quiz"><h3 id="quizHeading">Quick quiz: The human heart</h3><p id="quizQuestion">What is the main job of the heart?</p><button onclick="answer(false)" id="wrong">Digest food</button><button onclick="answer(true)" id="right">Pump blood</button><div id="result"></div></div>
+<div class="card hidden" id="lessonText"></div>
+</section>
+<section id="health" class="hidden">
+<h2 id="healthHeading">Health knowledge</h2>
+<div class="grid">
+<div class="card"><h3 id="bpTitle">Blood pressure</h3><p id="bpText">Blood pressure is the force of blood pushing against the walls of blood vessels. A healthcare professional can explain what your reading means.</p></div>
+<div class="card"><h3 id="rxTitle">Prescription</h3><p id="rxText">A prescription is an instruction from an authorized healthcare professional about a medicine. Ask a pharmacist or clinician if anything is unclear.</p></div>
+<div class="card"><h3 id="visitTitle">Prepare for a visit</h3><p id="visitText">Write down your questions, symptoms you want to discuss, and any medicines you take. Share this information with your healthcare professional.</p></div>
+</div>
+<p class="notice" id="healthNotice">Important: This section is for general education only. It does not diagnose conditions or replace advice from a qualified healthcare professional. For urgent concerns, seek local medical help.</p>
+</section>
+<section id="about" class="hidden"><div class="card"><h2 id="missionHeading">Why NEXORA?</h2><p id="missionText">NEXORA is an early prototype with a long-term goal: bring accessible learning and trustworthy health education together. We will keep improving it with accurate sources, accessibility, privacy and expert review.</p></div></section>
+</main>
+<footer>© 2026 NEXORA • Knowledge for everyone. Better health for all.</footer>
+<script>
+let ur=false;
+const copy={
+en:{eyebrow:"LEARN • GROW • LIVE BETTER",headline:"Knowledge for everyone.<br>Better health for all.",intro:"A simple learning and health-literacy platform designed to make useful knowledge easier to access.",learnTitle:"NEXORA Learn",learnDesc:"Explore short lessons and practice with quick quizzes.",learnBtn:"Explore lessons",healthTitle:"NEXORA Health",healthDesc:"Understand common health terms and prepare better questions for a healthcare professional.",healthBtn:"Explore health",aboutTitle:"Our mission",aboutDesc:"Make education and reliable health information easier to understand for everyone.",aboutBtn:"Learn about us",lessonsHeading:"Learning corner",lessonOne:"The human heart",lessonOneSub:"Basic biology • 2 minute read",lessonTwo:"Water cycle",lessonTwoSub:"Science • 2 minute read",quizHeading:"Quick quiz: The human heart",quizQuestion:"What is the main job of the heart?",wrong:"Digest food",right:"Pump blood",healthHeading:"Health knowledge",bpTitle:"Blood pressure",bpText:"Blood pressure is the force of blood pushing against the walls of blood vessels. A healthcare professional can explain what your reading means.",rxTitle:"Prescription",rxText:"A prescription is an instruction from an authorized healthcare professional about a medicine. Ask a pharmacist or clinician if anything is unclear.",visitTitle:"Prepare for a visit",visitText:"Write down your questions, symptoms you want to discuss, and any medicines you take. Share this information with your healthcare professional.",healthNotice:"Important: This section is for general education only. It does not diagnose conditions or replace advice from a qualified healthcare professional. For urgent concerns, seek local medical help.",missionHeading:"Why NEXORA?",missionText:"NEXORA is an early prototype with a long-term goal: bring accessible learning and trustworthy health education together. We will keep improving it with accurate sources, accessibility, privacy and expert review."},
+ur:{eyebrow:"سیکھیں • آگے بڑھیں • بہتر زندگی",headline:"سب کے لیے علم۔<br>سب کے لیے بہتر صحت۔",intro:"ایک آسان تعلیمی اور صحت سے متعلق معلوماتی پلیٹ فارم، جہاں مفید معلومات تک رسائی آسان ہو۔",learnTitle:"نیکسو را لرن",learnDesc:"مختصر اسباق پڑھیں اور چھوٹے کوئز سے مشق کریں۔",learnBtn:"اسباق دیکھیں",healthTitle:"نیکسو را ہیلتھ",healthDesc:"عام طبی اصطلاحات سمجھیں اور ڈاکٹر سے پوچھنے کے لیے سوالات تیار کریں۔",healthBtn:"صحت کی معلومات",aboutTitle:"ہمارا مقصد",aboutDesc:"تعلیم اور قابلِ اعتماد صحت کی معلومات سب کے لیے آسان بنانا۔",aboutBtn:"مزید جانیں",lessonsHeading:"تعلیم کا گوشہ",lessonOne:"انسانی دل",lessonOneSub:"بنیادی حیاتیات • 2 منٹ",lessonTwo:"آبی چکر",lessonTwoSub:"سائنس • 2 منٹ",quizHeading:"مختصر کوئز: انسانی دل",quizQuestion:"دل کا بنیادی کام کیا ہے؟",wrong:"کھانا ہضم کرنا",right:"خون پمپ کرنا",healthHeading:"صحت سے متعلق معلومات",bpTitle:"بلڈ پریشر",bpText:"بلڈ پریشر خون کی نالیوں کی دیواروں پر خون کے دباؤ کو کہتے ہیں۔ اپنی ریڈنگ کا مطلب کسی مستند طبی ماہر سے سمجھیں۔",rxTitle:"نسخہ",rxText:"نسخہ کسی مجاز طبی ماہر کی طرف سے دوا کے استعمال کی ہدایت ہوتی ہے۔ کوئی بات واضح نہ ہو تو فارماسسٹ یا ڈاکٹر سے پوچھیں۔",visitTitle:"ڈاکٹر کے پاس جانے کی تیاری",visitText:"اپنے سوالات، جن علامات پر بات کرنی ہے، اور استعمال ہونے والی ادویات لکھ لیں۔ یہ معلومات طبی ماہر کو بتائیں۔",healthNotice:"اہم: یہ حصہ صرف عام معلومات کے لیے ہے۔ یہ بیماری کی تشخیص یا مستند طبی مشورے کا متبادل نہیں۔ فوری مسئلے کی صورت میں مقامی طبی مدد حاصل کریں۔",missionHeading:"نیکسو را کیوں؟",missionText:"نیکسو را ایک ابتدائی نمونہ ہے۔ ہمارا طویل مدتی مقصد آسان تعلیم اور قابلِ اعتماد صحت کی معلومات کو ایک جگہ لانا ہے۔"}
+};
+function setLang(){ur=!ur;let d=copy[ur?'ur':'en'];for(let k in d){let e=document.getElementById(k);if(e)e.innerHTML=d[k]}document.getElementById('langBtn').textContent=ur?'English':'اردو';document.documentElement.lang=ur?'ur':'en';}
+document.getElementById('langBtn').onclick=setLang;
+function show(id){['learn','health','about'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function answer(ok){document.getElementById('result').textContent=ok?(ur?'درست جواب! شاباش۔':'Correct! Well done.'): (ur?'دوبارہ کوشش کریں۔':'Try again.');}
+function lesson(type){let el=document.getElementById('lessonText');el.classList.remove('hidden');el.innerHTML=type==='heart'?(ur?'<h3>انسانی دل</h3><p>دل ایک عضلاتی عضو ہے جو خون کو پورے جسم میں پمپ کرتا ہے۔ خون جسم کے حصوں تک آکسیجن اور غذائی اجزا پہنچانے میں مدد دیتا ہے۔</p>':'<h3>The human heart</h3><p>The heart is a muscular organ that pumps blood around the body. Blood helps deliver oxygen and nutrients to different parts of the body.</p>'):(ur?'<h3>آبی چکر</h3><p>سورج کی گرمی سے پانی بخارات بنتا ہے، بادل بنتے ہیں اور پھر بارش کی صورت میں زمین پر واپس آتا ہے۔</p>':'<h3>The water cycle</h3><p>Heat from the sun turns water into vapor. It forms clouds and eventually returns to Earth as precipitation such as rain.</p>');el.scrollIntoView({behavior:'smooth'});}
+</script>
+</body></html>
